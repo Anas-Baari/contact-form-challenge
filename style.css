@@ -1,0 +1,307 @@
+:root {
+    /* Primary Colors */
+    --clr-green-200: hsl(148, 38%, 91%);
+    --clr-green-600: hsl(169, 82%, 27%);
+    --clr-red: hsl(0, 66%, 54%);
+
+    /* Neutral Colors */
+    --clr-white: hsl(0, 0%, 100%);
+    --clr-grey-500: hsl(186, 15%, 59%);
+    --clr-grey-900: hsl(187, 24%, 22%);
+
+    /* Typography */
+    --ff-karla: "Karla", sans-serif;
+    --fw-reg: 400;
+    --fw-bold: 700;
+    --fs-label: 16px;
+}
+
+/* General Reseting */
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+/*  */
+@font-face {
+    font-family: "Karla";
+    src: url("./assets/fonts/Karla-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+body {
+    font-family: var(--ff-karla);
+    background-color: var(--clr-green-200);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    width: 90%;
+    max-width: 700px;
+    margin-block: 50px;
+}
+
+.contact-form {
+    background-color: var(--clr-white);
+    padding: 24px;
+    border-radius: 15px;
+}
+
+h1 {
+    color: var(--clr-grey-900);
+    margin-bottom: 1rem;
+    font-weight: var(--fw-bold);
+}
+
+label {
+    cursor: pointer;
+}
+
+label,
+legend {
+    display: block;
+    color: var(--clr-grey-900);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-reg);
+    margin-bottom: 10px;
+}
+
+/* adding the labels and the legend " * " Symbol  */
+.required::after {
+    content: " *";
+    color: var(--clr-green-600);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--clr-grey-500);
+    border-radius: 8px;
+    cursor: pointer;
+
+    color: var(--clr-grey-900);
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: var(--fw-reg);
+}
+
+/* Grouping all text-entry areas for consistent hover feedback */
+input[type="text"]:hover,
+input[type="email"]:hover,
+textarea:hover {
+    border: 1px solid var(--clr-green-600);
+}
+
+/* Ensuring all text-entry fields use a consistent green border when selected for typing */
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border: 1px solid var(--clr-green-600);
+}
+
+.form-group,
+.consent-wrapper {
+    margin-bottom: 20px;
+}
+
+fieldset {
+    border: none;
+    margin-block: 20px;
+}
+
+/* Styling the Radio inputs */
+.radio-group {
+    border: 1px solid var(--clr-grey-500);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+/* Hover state  */
+.radio-group:hover {
+    border: 1px solid var(--clr-green-600);
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* Customizing the radio circle by removing default browser styling */
+input[type="radio"] {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--clr-grey-500);
+    border-radius: 50%;
+    margin-inline-start: 8px;
+}
+
+/* Styling the inner dot and border when the radio is selected */
+input[type="radio"]:checked {
+    background-image: radial-gradient(var(--clr-green-600) 35%, transparent 45%);
+    border: 1px solid var(--clr-green-600);
+
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Changing the background and border of the radio container when an option is selected */
+.radio-group:has(input[type="radio"]:checked) {
+    background-color: var(--clr-green-200);
+    border: 1px solid var(--clr-green-600);
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+.consent-field {
+    margin-bottom: 20px;
+}
+
+.consent-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+/* Removing default checkbox styling and defining the custom box frame */
+input[type="checkbox"] {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--clr-grey-500);
+    border-radius: 2px;
+    cursor: pointer;
+    margin-top: 3px;
+    /* Micro-adjustment for perfect text alignment */
+}
+
+/* Displaying the checkmark icon and green background when the checkbox is active */
+input[type="checkbox"]:checked {
+    background-image: url(assets/images/icon-checkbox-check.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border: 1px solid var(--clr-green-600);
+}
+
+.submit-btn {
+    background-color: var(--clr-green-600);
+    color: var(--clr-white);
+
+    font-family: inherit;
+    font-weight: var(--fw-bold);
+
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Hover state of submit btn */
+.submit-btn:hover {
+    background-color: var(--clr-grey-900);
+}
+
+.error-text {
+    display: block;
+    /* Makes it a "box" so margin works */
+    color: var(--clr-red);
+    font-size: 0.875rem;
+    font-weight: var(--fw-reg);
+    margin-top: 8px;
+    /* Creates the gap from the input */
+    display: none;
+    /* Hides it for now */
+}
+
+.success-state {
+    /* Start invisible */
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, -20px); /* Start slightly higher */
+    /* The magic line: tells CSS to take 0.5s to change */
+   transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    background-color: var(--clr-grey-900);
+    color: var(--clr-white);
+    padding: 24px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    z-index: 1000;
+}
+
+/* a 'show' class to trigger the fade */
+.success-state.active {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, 0); /* Slide down to final spot */
+}
+
+/* The container for the checkmark and "Message Sent!" text */
+.success-state>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: var(--fw-bold);
+}
+
+/* The subtext message */
+.success-state p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--clr-green-200);
+    font-weight: var(--fw-reg);
+}
+
+/* Desktop verson code */
+@media (min-width: 768px) {
+    .form-row {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .form-group {
+        flex: 1;
+    }
+
+    .radio-container {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .radio-group {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+}

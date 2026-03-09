@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Contact form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="form-wrapper">
+    <form class="contact-form" novalidate>
+      <h1>Contact Us</h1>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="required" for="first-name">First Name</label>
+          <input type="text" id="first-name" required>
+          <span id="first-name-error" class="error-text">This field is required</span>
+        </div>
+
+        <div class="form-group">
+          <label class="required" for="last-name">Last Name</label>
+          <input type="text" id="last-name" required>
+          <span id="last-name-error" class="error-text">This field is required</span>
+        </div>
+      </div>
+
+      <label class="required" for="email">Email Address</label>
+      <input type="email" id="email" required>
+      <span id="email-error" class="error-text">Please enter a valid email address</span>
+
+      <fieldset>
+        <legend>Query Type</legend>
+        <div class="radio-container">
+          <div class="radio-group">
+            <label for="general">
+              <input type="radio" id="general" value="general" name="radio-btns">
+              General Enquiry
+            </label>
+          </div>
+
+          <div class="radio-group">
+            <label for="support">
+              <input type="radio" id="support" value="support" name="radio-btns">
+              Support Enquiry
+            </label>
+          </div>
+        </div>
+        <span id="query-error" class="error-text">Please select a query type</span>
+      </fieldset>
+
+      <div class="form-field">
+        <label for="message">Message</label>
+        <textarea id="message"></textarea>
+        <span id="message-error" class="error-text">This field is required</span>
+      </div>
+
+      <div class="consent-field">
+        <div class="consent-wrapper">
+          <input type="checkbox" id="checkbox" required>
+          <label class="required" for="checkbox">I consent to being contacted by the team</label>
+        </div>
+
+        <span id="consent-error" class="error-text">To submit this form, please consent to being contacted</span>
+      </div>
+
+      <button class="submit-btn">Submit</button>
+    </form>
+
+    <div class="success-state">
+      <div>
+        <img src="assets/images/icon-success-check.svg" alt="CHECKMARK ICON">
+        <span>Message Sent!</span>
+      </div>
+
+      <p>Thanks for completing the form. We'll be in touch soon! </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
